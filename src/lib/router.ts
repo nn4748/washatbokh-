@@ -5,6 +5,7 @@ export type Route =
   | { name: 'pantry'; tab: 'type' | 'photo' }
   | { name: 'results' }
   | { name: 'recipes' }
+  | { name: 'credits' }
   | { name: 'recipe'; id: string }
   | { name: 'cook'; id: string }
 
@@ -17,6 +18,8 @@ export function parseHash(hash: string): Route {
       return { name: 'results' }
     case 'recipes':
       return { name: 'recipes' }
+    case 'credits':
+      return { name: 'credits' }
     case 'recipe':
       return parts[1] ? { name: 'recipe', id: decodeURIComponent(parts[1]) } : { name: 'home' }
     case 'cook':
@@ -31,6 +34,7 @@ export const href = {
   pantry: (tab: 'type' | 'photo' = 'type') => (tab === 'photo' ? '#/pantry/photo' : '#/pantry'),
   results: '#/results',
   recipes: '#/recipes',
+  credits: '#/credits',
   recipe: (id: string) => `#/recipe/${encodeURIComponent(id)}`,
   cook: (id: string) => `#/cook/${encodeURIComponent(id)}`,
 }

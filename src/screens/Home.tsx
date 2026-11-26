@@ -1,4 +1,4 @@
-import { DishArt } from '../art/DishArt'
+import { DishImage } from '../components/DishImage'
 import { IconArrow, IconCamera, IconClock, IconLeaf } from '../components/Icons'
 import { RECIPES, totalMinutes } from '../data/recipes'
 import { href } from '../lib/router'
@@ -47,7 +47,7 @@ export function Home() {
         </div>
         <div className="hero__art" aria-hidden="true">
           <div className="hero__plate">
-            <DishArt art="kabsa" framed={false} />
+            <DishImage art="mandi" eager sizes="(min-width: 900px) 560px, 92vw" />
           </div>
           {HERO_STICKERS[L].map((s, i) => (
             <span key={s.t} className={`sticker sticker--${i} ${s.ok ? '' : 'sticker--q'}`}>
@@ -108,7 +108,7 @@ export function Home() {
           {RECIPES.map((r) => (
             <li key={r.id}>
               <a href={href.recipe(r.id)} className="mini-card">
-                <span className="mini-card__art"><DishArt art={r.art} /></span>
+                <span className="mini-card__art"><DishImage art={r.art} sizes="210px" /></span>
                 <span className="mini-card__title">{r.title[L]}</span>
                 <span className="mini-card__meta"><IconClock size={14} /> {t.results.minutes(totalMinutes(r))}</span>
               </a>

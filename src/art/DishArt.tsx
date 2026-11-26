@@ -208,7 +208,9 @@ interface DishDef {
   draw: (r: R, ids: { grad: string; clip: string }) => { food: ReactNode; top?: ReactNode }
 }
 
-const DISHES: Record<ArtId, DishDef> = {
+type DrawnArt = 'kabsa' | 'jareesh' | 'marqooq' | 'saleeg' | 'adas' | 'shakshouka' | 'luqaimat' | 'masoob' | 'balaleet' | 'salona' | 'molokhia'
+
+const DISHES: Record<DrawnArt, DishDef> = {
   kabsa: {
     bg: '#E59A2B',
     pattern: '#D4861C',
@@ -479,6 +481,32 @@ const DISHES: Record<ArtId, DishDef> = {
       ),
     }),
   },
+  molokhia: {
+    bg: '#C97B4A',
+    pattern: '#BC6E3E',
+    vessel: 'bowl',
+    glaze: '#E9E1D0',
+    foodR: 128,
+    draw: (r) => ({
+      food: (
+        <>
+          <circle cx={C} cy={C} r="128" fill="#3F5F2A" />
+          {dots(r, 124, '#55772F', 160, 3)}
+          {dots(r, 124, '#2F4A1F', 120, 2)}
+        </>
+      ),
+      top: (
+        <>
+          {dots(r, 70, '#F3E2B3', 26, 3)}
+          {dots(r, 120, '#C9A44A', 30, 1.6, 40)}
+          <g transform="translate(290 112) rotate(30)">
+            <path d="M-34 0a34 34 0 0 1 68 0z" fill="#F2D04B" stroke={INK} strokeWidth="3" />
+            <path d="M-26 0a26 26 0 0 1 52 0z" fill="#F8E47E" />
+          </g>
+        </>
+      ),
+    }),
+  },
   salona: {
     bg: '#9C4A22',
     pattern: '#8E421E',
@@ -520,12 +548,19 @@ const DISHES: Record<ArtId, DishDef> = {
   },
 }
 
-const SEEDS: Record<ArtId, number> = { kabsa: 11, jareesh: 23, marqooq: 37, saleeg: 41, adas: 53, shakshouka: 67, luqaimat: 71, masoob: 83, balaleet: 97, salona: 101 }
+/** Photographed dishes fall back to the closest drawing if their photo can't load. */
+const ALIAS: Record<Exclude<ArtId, DrawnArt>, DrawnArt> = {
+  mandi: 'kabsa', biryani: 'kabsa', friedRice: 'kabsa', harees: 'jareesh', mujaddara: 'saleeg', fattoush: 'marqooq',
+  hummus: 'adas', koshari: 'marqooq', butterChicken: 'salona', pasta: 'shakshouka', pancakes: 'luqaimat',
+}
+
+const SEEDS: Record<DrawnArt, number> = { molokhia: 113, kabsa: 11, jareesh: 23, marqooq: 37, saleeg: 41, adas: 53, shakshouka: 67, luqaimat: 71, masoob: 83, balaleet: 97, salona: 101 }
 
 export const DishArt = memo(function DishArt({ art, label, className, framed = true }: { art: ArtId; label?: string; className?: string; framed?: boolean }) {
   const uid = useId().replace(/:/g, '')
-  const def = DISHES[art]
-  const r = rng(SEEDS[art])
+  const drawn: DrawnArt = art in DISHES ? (art as DrawnArt) : ALIAS[art as Exclude<ArtId, DrawnArt>]
+  const def = DISHES[drawn]
+  const r = rng(SEEDS[drawn])
   const ids = { grad: `g${uid}`, clip: `c${uid}`, pat: `p${uid}` }
   const { food, top } = def.draw(r, ids)
   return (

@@ -1,11 +1,12 @@
 import { useEffect, useRef } from 'react'
 import { Header } from './components/Header'
 import { TimerAlerts } from './components/TimerAlerts'
-import { useRoute } from './lib/router'
+import { href, useRoute } from './lib/router'
 import { Cook } from './screens/Cook'
 import { Home } from './screens/Home'
 import { Pantry } from './screens/Pantry'
 import { RecipeDetail } from './screens/RecipeDetail'
+import { Credits } from './screens/Credits'
 import { AllRecipes, Results } from './screens/Results'
 import { ClockProvider } from './state/clock'
 import { StoreProvider, useStore } from './state/store'
@@ -48,10 +49,16 @@ function Shell() {
         {route.name === 'results' && <Results />}
         {route.name === 'recipes' && <AllRecipes />}
         {route.name === 'recipe' && <RecipeDetail id={route.id} />}
+        {route.name === 'credits' && <Credits />}
       </main>
       <footer className="site-footer">
-        <p>{t.footer.line}</p>
-        <p className="muted small">{t.footer.privacy}</p>
+        <div className="site-footer__main">
+          <p className="site-footer__line">{t.footer.line}</p>
+          <p className="site-footer__made">{t.footer.madeBy}</p>
+        </div>
+        <p className="muted small">
+          {t.footer.privacy} · <a href={href.credits}>{t.footer.credits}</a>
+        </p>
       </footer>
     </div>
   )

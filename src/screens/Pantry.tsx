@@ -167,6 +167,18 @@ export function Pantry({ tab }: { tab: 'type' | 'photo' }) {
           </fieldset>
 
           <fieldset className="pref">
+            <legend className="field-label">{t.prefs.cuisine}</legend>
+            <div className="segmented">
+              {(['all', 'gulf', 'arab', 'world'] as const).map((c) => (
+                <label key={c} className="segmented__opt">
+                  <input type="radio" name="cuisine" checked={p.cuisine === c} onChange={() => dispatch({ type: 'prefs', patch: { cuisine: c } })} />
+                  <span>{t.prefs.cuisines[c]}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset className="pref">
             <legend className="field-label">{t.prefs.mood}</legend>
             <div className="toggle-row">
               <ToggleChip pressed={p.quick} onToggle={() => dispatch({ type: 'prefs', patch: { quick: !p.quick } })}>{t.prefs.quick}</ToggleChip>

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { DishArt } from '../art/DishArt'
+import { DishImage } from '../components/DishImage'
 import { LogoMark } from '../art/Logo'
 import { LangSwitch } from '../components/Header'
 import { IconArrow, IconCheck, IconChevron, IconClock, IconMute, IconPause, IconPlay, IconPlus, IconReset, IconSound, IconSun, IconX } from '../components/Icons'
@@ -267,7 +267,7 @@ export function Cook({ id }: { id: string }) {
 
       {finished ? (
         <main className="cook__finish" id="main">
-          <div className="cook__finish-art" aria-hidden="true"><DishArt art={recipe.art} /></div>
+          <div className="cook__finish-art" aria-hidden="true"><DishImage art={recipe.art} sizes="260px" /></div>
           <h1 ref={headingRef} tabIndex={-1}>{t.cook.finishTitle}</h1>
           <p>{t.cook.finishBody}</p>
           <div className="cook__finish-actions">

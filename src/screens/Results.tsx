@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { DishArt } from '../art/DishArt'
+import { DishImage } from '../components/DishImage'
 import { IconArrow, IconClock, IconPlus } from '../components/Icons'
 import { RecipeCard } from '../components/RecipeCard'
 import { RECIPES } from '../data/recipes'
@@ -39,7 +39,7 @@ export function Results() {
   if (state.pantry.length === 0) {
     return (
       <div className="state-page">
-        <div className="state-page__art" aria-hidden="true"><DishArt art="masoob" /></div>
+        <div className="state-page__art" aria-hidden="true"><DishImage art="pancakes" sizes="200px" /></div>
         <h1 tabIndex={-1}>{t.results.emptyTitle}</h1>
         <p>{t.results.emptyBody}</p>
         <div className="state-page__actions">
@@ -57,7 +57,7 @@ export function Results() {
     const timeOnly = rec.hiddenByTime > 0
     return (
       <div className="state-page">
-        <div className="state-page__art" aria-hidden="true"><DishArt art="adas" /></div>
+        <div className="state-page__art" aria-hidden="true"><DishImage art="adas" sizes="200px" /></div>
         <h1 tabIndex={-1}>{timeOnly ? t.results.noneTimeTitle : t.results.noneTitle}</h1>
         {timeOnly ? (
           <>

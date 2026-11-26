@@ -19,12 +19,13 @@ Home → **My kitchen** (type ingredients with autocomplete, or pick a photo —
 | Path | What |
 |---|---|
 | `src/data/ingredients.ts` | Ingredient catalog (AR/EN names + spellings people type) |
-| `src/data/recipes.ts` | 10 curated bilingual recipes, roles, substitutes, step durations |
+| `src/data/recipes.ts`, `recipesMore.ts` | 22 bilingual recipes (Saudi & Gulf, Arab, international), roles, substitutes, step durations |
+| `src/data/photos.ts`, `public/photos/` | Openly licensed dish photographs (Wikimedia Commons / Flickr) with credits |
 | `src/data/units.ts` | Unit names (Arabic singular/dual/plural), fractions, scaling |
 | `src/lib/match.ts` | Recommendation scoring and Arabic-aware ingredient search |
 | `src/state/store.tsx` | App state (session storage), timers keyed per recipe step |
 | `src/state/clock.tsx` | Drift-free timer clock (end timestamps), completion sound |
-| `src/art/DishArt.tsx` | Inline SVG illustration for each dish |
+| `src/components/DishImage.tsx` | Dish photo with a typographic fallback card |
 | `src/screens/*` | Home, Pantry, Results, RecipeDetail, Cook |
 | `src/i18n/strings.ts` | All interface copy in both languages |
 
@@ -42,3 +43,10 @@ Installable (manifest, icons, maskable icons, iOS meta) with a Workbox service w
 
 `netlify.toml` is included. In Netlify: **Add new site → Import from Git →** this repo (no extra settings needed), then **Site configuration → Change site name** to `washatbokh` → `https://washatbokh.netlify.app`.
 Or drag the built `dist/` folder onto https://app.netlify.com/drop.
+
+## Photos
+
+Dish photos are real photographs under CC0 / CC BY / CC BY-SA licences, resized and cropped. Credits appear on each recipe and on the in-app **Photo credits** page (`#/credits`). Dishes without an accurate licensed photo use a typographic card instead of a stand-in image.
+
+---
+صُنع بواسطة نورة العيسى · Made by Noura Al-Issa

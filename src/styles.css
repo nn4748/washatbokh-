@@ -28,8 +28,8 @@
   --shadow: var(--sx) 4px 0 var(--ink);
   --shadow-lg: calc(var(--sx) * 2) 8px 0 var(--ink);
 
-  --font-body: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Reem Kufi', 'IBM Plex Sans Arabic', serif;
+  --font-body: 'Readex Pro Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Alexandria Variable', 'Readex Pro Variable', sans-serif;
   --gutter: clamp(16px, 4vw, 40px);
   --max: 1200px;
 }
@@ -2500,4 +2500,227 @@ button {
 .app--cook .timer-alerts {
   bottom: auto;
   top: calc(12px + env(safe-area-inset-top));
+}
+
+/* ---------- Photography ---------- */
+
+.dish-media {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+img.dish-photo {
+  object-fit: cover;
+  background: var(--paper-2);
+}
+.recipe-card__art img.dish-photo {
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.recipe-card:hover .recipe-card__art img.dish-photo {
+  transform: scale(1.05);
+}
+.recipe-card__art svg.dish-media {
+  transform: scale(1.04);
+}
+.mini-card__art {
+  display: block;
+  aspect-ratio: 1;
+}
+.hero__plate {
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  animation: none;
+}
+.hero__art {
+  overflow: visible;
+}
+.recipe__art {
+  aspect-ratio: 4 / 3;
+  position: relative;
+}
+.photo-credit {
+  position: absolute;
+  inset-inline-end: 10px;
+  inset-block-end: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(42, 26, 18, 0.72);
+  color: var(--cream);
+  font-size: 0.75rem;
+  rotate: 1.5deg;
+}
+.photo-credit a {
+  color: inherit;
+}
+.cook__finish-art {
+  animation: none;
+}
+
+/* Credits */
+.credits__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+}
+.credit {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 10px;
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+}
+.credit__thumb {
+  flex: none;
+  inline-size: 84px;
+  block-size: 84px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+}
+.credit__dish {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+.credits__note {
+  margin-block-start: 24px;
+  max-inline-size: 70ch;
+}
+
+/* Footer */
+.site-footer__main {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  align-items: baseline;
+}
+.site-footer__line {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+.site-footer__made {
+  font-weight: 600;
+  color: var(--tomato-deep);
+}
+.site-footer a {
+  color: inherit;
+  text-decoration-color: var(--saffron);
+  text-underline-offset: 4px;
+}
+
+/* ---------- Typography refinements (Alexandria + Readex Pro) ---------- */
+
+:root[lang='ar'] h1 {
+  font-weight: 800;
+  line-height: 1.25;
+}
+:root[lang='ar'] .hero__title {
+  line-height: 1.15;
+  letter-spacing: 0;
+  font-weight: 800;
+}
+:root[lang='ar'] h2,
+:root[lang='ar'] h3 {
+  font-weight: 700;
+  line-height: 1.35;
+}
+:root[lang='ar'] .recipe__intro h1,
+:root[lang='ar'] .cook__title {
+  line-height: 1.2;
+}
+:root[lang='ar'] .marquee span {
+  font-weight: 800;
+}
+:root[lang='en'] body {
+  letter-spacing: -0.005em;
+}
+.btn {
+  font-weight: 600;
+}
+.how__num {
+  font-weight: 800;
+}
+
+/* Typographic card for dishes without a credible photo */
+.dish-fallback {
+  container-type: size;
+  position: relative;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 4%;
+  padding: 8%;
+  text-align: center;
+  color: var(--cream);
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 34%, rgba(255, 248, 236, 0.1) 34% 34.6%, transparent 34.6% 46%, rgba(255, 248, 236, 0.08) 46% 46.5%, transparent 46.5%),
+    var(--tone);
+  overflow: hidden;
+}
+.dish-fallback__name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1rem, 17cqmin, 5rem);
+  line-height: 1.1;
+}
+.dish-fallback__sub {
+  font-size: clamp(0.6rem, 5.5cqmin, 1.1rem);
+  opacity: 0.8;
+}
+
+@media (max-width: 560px) {
+  .cook {
+    max-inline-size: 100vw;
+  }
+  .cook__bar {
+    gap: 8px;
+  }
+  .cook__tools {
+    gap: 6px;
+  }
+  .lang-switch--dark {
+    padding: 4px;
+  }
+  .lang-switch--dark > span:last-child {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+.cook {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (max-width: 560px) {
+  .cook__nav .btn {
+    min-inline-size: 0;
+    padding-inline: 12px;
+    white-space: normal;
+    font-size: 1rem;
+  }
+}
+
+.brand__text {
+  gap: 3px;
+}
+.brand__name {
+  line-height: 1.2;
+}
+
+@media (max-width: 420px) {
+  .brand__name {
+    font-size: 1.1rem;
+  }
+  .site-header__inner {
+    flex-wrap: nowrap;
+    flex-wrap: wrap;
+  }
 }

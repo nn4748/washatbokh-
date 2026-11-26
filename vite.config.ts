@@ -14,7 +14,7 @@ export default defineConfig({
         id: '/',
         name: 'وش أطبخ؟ · What Should I Cook?',
         short_name: 'وش أطبخ؟',
-        description: 'اكتب اللي عندك في المطبخ، ونقترح لك أطباقاً سعودية وخليجية تطبخها خطوة بخطوة، ولكل خطوة مؤقتها.',
+        description: 'اكتب اللي عندك في المطبخ، ونقترح لك أطباقاً سعودية وخليجية وعربية وعالمية تطبخها خطوة بخطوة، ولكل خطوة مؤقتها.',
         lang: 'ar',
         dir: 'rtl',
         start_url: '/',
@@ -40,6 +40,14 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest}'],
         navigateFallback: '/index.html',
         cleanupOutdatedCaches: true,
+        // Dish photos are cached the first time they are seen, then served offline.
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.startsWith('/photos/'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'dish-photos', expiration: { maxEntries: 80, maxAgeSeconds: 60 * 60 * 24 * 90 } },
+          },
+        ],
       },
     }),
   ],

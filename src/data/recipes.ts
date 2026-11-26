@@ -1,4 +1,5 @@
 import type { Bi } from '../i18n/types'
+import { MORE_RECIPES } from './recipesMore'
 import type { UnitId } from './units'
 
 export type Role = 'core' | 'support' | 'optional' | 'basic'
@@ -14,6 +15,20 @@ export type ArtId =
   | 'masoob'
   | 'balaleet'
   | 'salona'
+  | 'mandi'
+  | 'harees'
+  | 'mujaddara'
+  | 'fattoush'
+  | 'hummus'
+  | 'molokhia'
+  | 'koshari'
+  | 'biryani'
+  | 'butterChicken'
+  | 'pasta'
+  | 'friedRice'
+  | 'pancakes'
+
+export type Cuisine = 'gulf' | 'arab' | 'world'
 
 export interface Substitute {
   /** A catalog ingredient that can stand in. */
@@ -51,6 +66,7 @@ export interface Recipe {
   ingredients: RecipeIngredient[]
   steps: Step[]
   art: ArtId
+  cuisine: Cuisine
 }
 
 const basics: RecipeIngredient[] = [
@@ -59,9 +75,10 @@ const basics: RecipeIngredient[] = [
   { id: 'water', unit: 'taste', role: 'basic' },
 ]
 
-export const RECIPES: Recipe[] = [
+const GULF_RECIPES: Recipe[] = [
   {
     id: 'chicken-kabsa',
+    cuisine: 'gulf',
     art: 'kabsa',
     title: { ar: 'كبسة دجاج', en: 'Chicken Kabsa' },
     region: { ar: 'نجد · سفرة الجمعة', en: 'Najd · the Friday table' },
@@ -102,6 +119,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: 'jareesh',
+    cuisine: 'gulf',
     art: 'jareesh',
     title: { ar: 'جريش', en: 'Jareesh' },
     region: { ar: 'القصيم ونجد · أكلة الشتاء', en: 'Qassim & Najd · winter comfort' },
@@ -136,6 +154,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: 'marqooq',
+    cuisine: 'gulf',
     art: 'marqooq',
     title: { ar: 'مرقوق', en: 'Marqooq' },
     region: { ar: 'نجد · قدر واحد يكفي الكل', en: 'Najd · one pot for everyone' },
@@ -174,6 +193,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: 'saleeg',
+    cuisine: 'gulf',
     art: 'saleeg',
     title: { ar: 'سليق', en: 'Saleeg' },
     region: { ar: 'الطائف والحجاز', en: 'Taif & the Hijaz' },
@@ -208,6 +228,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: 'shorbat-adas',
+    cuisine: 'arab',
     art: 'adas',
     title: { ar: 'شوربة عدس', en: 'Lentil Soup' },
     region: { ar: 'كل بيت · خاصة في رمضان', en: 'Every home · especially in Ramadan' },
@@ -241,6 +262,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: 'shakshouka',
+    cuisine: 'arab',
     art: 'shakshouka',
     title: { ar: 'شكشوكة', en: 'Shakshouka' },
     region: { ar: 'فطور الويكند', en: 'The weekend breakfast' },
@@ -273,6 +295,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: 'luqaimat',
+    cuisine: 'gulf',
     art: 'luqaimat',
     title: { ar: 'لقيمات', en: 'Luqaimat' },
     region: { ar: 'الخليج · مع القهوة', en: 'Across the Gulf · with coffee' },
@@ -306,6 +329,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: 'masoob',
+    cuisine: 'gulf',
     art: 'masoob',
     title: { ar: 'معصوب', en: 'Masoob' },
     region: { ar: 'الحجاز والجنوب · فطور', en: 'Hijaz & the south · breakfast' },
@@ -334,6 +358,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: 'balaleet',
+    cuisine: 'gulf',
     art: 'balaleet',
     title: { ar: 'بلاليط', en: 'Balaleet' },
     region: { ar: 'الخليج · فطور العيد', en: 'Gulf · the Eid breakfast' },
@@ -364,6 +389,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: 'salona',
+    cuisine: 'gulf',
     art: 'salona',
     title: { ar: 'صالونة دجاج', en: 'Chicken Salona' },
     region: { ar: 'الخليج · غداء الأيام العادية', en: 'Gulf · an everyday lunch' },
@@ -401,6 +427,8 @@ export const RECIPES: Recipe[] = [
     ],
   },
 ]
+
+export const RECIPES: Recipe[] = [...GULF_RECIPES, ...MORE_RECIPES]
 
 export const RECIPE_MAP: Record<string, Recipe> = Object.fromEntries(RECIPES.map((r) => [r.id, r]))
 

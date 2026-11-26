@@ -71,6 +71,23 @@ export const INGREDIENTS: Ingredient[] = [
   { id: 'coriander', name: { ar: 'كزبرة', en: 'Fresh coriander' }, aliases: ['كزبره', 'cilantro', 'coriander'], group: 'herb' },
   { id: 'parsley', name: { ar: 'بقدونس', en: 'Parsley' }, aliases: ['بقدونس', 'parsley'], group: 'herb' },
 
+  // Added for Arab & international dishes
+  { id: 'pasta', name: { ar: 'مكرونة', en: 'Pasta' }, aliases: ['معكرونه', 'مكرونه', 'باستا', 'سباغيتي', 'spaghetti', 'penne', 'macaroni'], group: 'grain' },
+  { id: 'chickpeas', name: { ar: 'حمص حب', en: 'Chickpeas' }, aliases: ['حمص', 'حمص مسلوق', 'chickpea', 'garbanzo'], group: 'grain' },
+  { id: 'harees_wheat', name: { ar: 'قمح هريس', en: 'Harees wheat' }, aliases: ['هريس', 'قمح مقشور', 'whole wheat', 'harees'], group: 'grain' },
+  { id: 'baking_powder', name: { ar: 'بيكنج باودر', en: 'Baking powder' }, aliases: ['بكنج باودر', 'baking powder'], group: 'pantry' },
+  { id: 'cucumber', name: { ar: 'خيار', en: 'Cucumber' }, aliases: ['خياره', 'cucumbers'], group: 'veg' },
+  { id: 'lettuce', name: { ar: 'خس', en: 'Lettuce' }, aliases: ['خسه', 'romaine'], group: 'veg' },
+  { id: 'peas', name: { ar: 'بازلاء', en: 'Peas' }, aliases: ['بازيلا', 'بسلة', 'بزاليا', 'green peas'], group: 'veg' },
+  { id: 'molokhia', name: { ar: 'ملوخية', en: 'Molokhia (jute leaves)' }, aliases: ['ملوخيه', 'molokhia', 'mulukhiyah'], group: 'veg' },
+  { id: 'ginger', name: { ar: 'زنجبيل', en: 'Ginger' }, aliases: ['زنجبيل', 'ginger'], group: 'spice' },
+  { id: 'curry_spice', name: { ar: 'بهارات كاري', en: 'Curry / garam masala' }, aliases: ['كاري', 'ماسالا', 'غرام ماسالا', 'curry', 'masala', 'garam masala'], group: 'spice' },
+  { id: 'paprika', name: { ar: 'بابريكا', en: 'Paprika' }, aliases: ['فلفل احمر مطحون', 'paprika'], group: 'spice' },
+  { id: 'sumac', name: { ar: 'سماق', en: 'Sumac' }, aliases: ['سماق', 'sumac'], group: 'spice' },
+  { id: 'soy_sauce', name: { ar: 'صويا صوص', en: 'Soy sauce' }, aliases: ['صوص صويا', 'صويا', 'soy'], group: 'pantry' },
+  { id: 'tahini', name: { ar: 'طحينة', en: 'Tahini' }, aliases: ['طحينه', 'راشي', 'tahina'], group: 'pantry' },
+  { id: 'mint', name: { ar: 'نعناع', en: 'Mint' }, aliases: ['نعناع', 'نعنع', 'mint'], group: 'herb' },
+
   // Basics (assumed when "I have the basics" is on)
   { id: 'salt', name: { ar: 'ملح', en: 'Salt' }, group: 'pantry' },
   { id: 'water', name: { ar: 'ماء', en: 'Water' }, group: 'pantry' },
@@ -81,4 +98,4 @@ export const INGREDIENTS: Ingredient[] = [
 export const INGREDIENT_MAP: Record<string, Ingredient> = Object.fromEntries(INGREDIENTS.map((i) => [i.id, i]))
 
 /** Quick-add examples shown under the input. */
-export const QUICK_PICKS = ['rice', 'chicken', 'tomato', 'onion', 'yogurt', 'flour', 'lentils', 'eggs', 'potato', 'milk']
+export const QUICK_PICKS = ['rice', 'chicken', 'tomato', 'onion', 'yogurt', 'flour', 'lentils', 'eggs', 'potato', 'pasta', 'chickpeas', 'cucumber', 'milk']

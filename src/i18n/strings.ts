@@ -15,7 +15,7 @@ const ar = {
   home: {
     kicker: 'مطبخك يعرف أكثر مما تتوقع',
     title: 'وش نطبخ اليوم؟',
-    lede: 'قل لنا وش عندك في المطبخ، ونقترح لك أطباق سعودية وخليجية تمشي معك خطوة بخطوة، ولكل خطوة مؤقتها.',
+    lede: 'قل لنا وش عندك في المطبخ، ونقترح لك أطباق من سفرتنا السعودية والخليجية ومن المطبخ العربي والعالمي، تمشي معك خطوة بخطوة ولكل خطوة مؤقتها.',
     cta: 'وش نطبخ اليوم؟',
     ctaPhoto: 'أو صوّر مطبخك',
     noAccount: 'بدون تسجيل. ابدأ على طول.',
@@ -33,7 +33,7 @@ const ar = {
     soonTitle: 'قريباً',
     soonItems: ['قائمة مشتريات للناقص', 'وضع رمضان للفطور والسحور'],
     soonNote: 'أفكار قادمة، غير متاحة بعد.',
-    marquee: ['كبسة', 'جريش', 'مرقوق', 'سليق', 'لقيمات', 'معصوب', 'بلاليط', 'صالونة', 'شكشوكة', 'شوربة عدس'],
+    marquee: ['كبسة', 'مندي', 'برياني', 'جريش', 'كشري', 'مرقوق', 'حمص', 'سليق', 'فتوش', 'لقيمات', 'بان كيك', 'هريس', 'مجدرة'],
   },
 
   pantry: {
@@ -105,6 +105,8 @@ const ar = {
     kids: 'يحبه الصغار',
     guests: 'للضيوف والعزايم',
     basics: 'عندي الأساسيات (ملح، زيت، ماء، فلفل أسود)',
+    cuisine: 'المطبخ',
+    cuisines: { all: 'الكل', gulf: 'سعودي وخليجي', arab: 'عربي', world: 'عالمي' },
     lightNote: '«خفيف» يعني أطباق أقل دسامة بشكل عام، وما هو تصنيف غذائي أو صحي.',
   },
 
@@ -224,7 +226,14 @@ const ar = {
 
   timerAlert: (recipe: string, step: string) => `${recipe}: خلص وقت «${step}»`,
   footer: {
-    line: 'وش أطبخ؟ · وصفات من بيوت السعودية والخليج.',
+    line: 'وش أطبخ؟ · وصفات من بيوتنا ومن مطابخ العالم.',
+    madeBy: 'صُنع بواسطة نورة العيسى',
+    credits: 'مصادر الصور',
+    photoBy: 'تصوير',
+    creditsTitle: 'مصادر الصور',
+    creditsLede: 'كل صور الأطباق صور فوتوغرافية حقيقية بتراخيص مفتوحة، من Wikimedia Commons وFlickr. صغّرناها وقصصناها لتناسب الموقع. شكراً للمصوّرين.',
+    creditsDrawn: 'الأطباق اللي ما لقينا لها صورة دقيقة ومرخّصة، رسمنا لها رسماً توضيحياً بدل ما نحط صورة غير مطابقة.',
+    creditsSource: 'المصدر',
     privacy: 'ما نجمع بياناتك، وما نرفع صورك. كل شي يبقى في متصفحك خلال هذي الجلسة.',
   },
 }
@@ -243,7 +252,7 @@ const en: Strings = {
   home: {
     kicker: 'Your kitchen knows more than you think',
     title: 'What are we cooking today?',
-    lede: 'Tell us what’s in your kitchen and we’ll suggest Saudi and Gulf dishes, then walk you through each one step by step, with a timer for every step.',
+    lede: 'Tell us what’s in your kitchen and we’ll suggest dishes from Saudi and Gulf kitchens, the Arab world and beyond, then walk you through each one step by step, with a timer for every step.',
     cta: 'What are we cooking today?',
     ctaPhoto: 'Or snap your kitchen',
     noAccount: 'No sign-up. Start right away.',
@@ -261,7 +270,7 @@ const en: Strings = {
     soonTitle: 'Coming later',
     soonItems: ['A shopping list for what’s missing', 'Ramadan mode for iftar and suhoor'],
     soonNote: 'Ideas on the way, not available yet.',
-    marquee: ['Kabsa', 'Jareesh', 'Marqooq', 'Saleeg', 'Luqaimat', 'Masoob', 'Balaleet', 'Salona', 'Shakshouka', 'Lentil soup'],
+    marquee: ['Kabsa', 'Mandi', 'Biryani', 'Jareesh', 'Koshari', 'Marqooq', 'Hummus', 'Saleeg', 'Fattoush', 'Luqaimat', 'Pancakes', 'Harees', 'Mujaddara'],
   },
 
   pantry: {
@@ -333,6 +342,8 @@ const en: Strings = {
     kids: 'Kid-friendly',
     guests: 'For guests',
     basics: 'I have the basics (salt, oil, water, black pepper)',
+    cuisine: 'Cuisine',
+    cuisines: { all: 'All', gulf: 'Saudi & Gulf', arab: 'Arab', world: 'International' },
     lightNote: '“Lighter” means generally less rich dishes. It isn’t a nutritional or health rating.',
   },
 
@@ -452,7 +463,14 @@ const en: Strings = {
 
   timerAlert: (recipe: string, step: string) => `${recipe}: time’s up for “${step}”`,
   footer: {
-    line: 'What Should I Cook? · Recipes from Saudi and Gulf homes.',
+    line: 'What Should I Cook? · Recipes from our homes and kitchens around the world.',
+    madeBy: 'Made by Noura Al-Issa',
+    credits: 'Photo credits',
+    photoBy: 'Photo',
+    creditsTitle: 'Photo credits',
+    creditsLede: 'All dish photos are real, openly licensed photographs from Wikimedia Commons and Flickr, resized and cropped for this site. Thank you to the photographers.',
+    creditsDrawn: 'Where we couldn’t find an accurate, licensed photo of a dish, we use an illustration rather than a mismatched picture.',
+    creditsSource: 'Source',
     privacy: 'We don’t collect your data or upload your photos. Everything stays in your browser for this session.',
   },
 }

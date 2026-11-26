@@ -1,7 +1,8 @@
 import { useMemo } from 'react'
-import { DishArt } from '../art/DishArt'
+import { DishImage } from '../components/DishImage'
 import { Stepper } from '../components/Controls'
 import { IconArrow, IconCheck, IconClock, IconPlay, IconPlus, IconSwap, IconUsers } from '../components/Icons'
+import { PHOTOS } from '../data/photos'
 import { RECIPE_MAP, totalMinutes, type RecipeIngredient } from '../data/recipes'
 import { UNITS, formatAmount, roundToStep } from '../data/units'
 import { evaluate, quickRecipe, type IngredientStatus } from '../lib/match'
@@ -63,7 +64,15 @@ export function RecipeDetail({ id }: { id: string }) {
 
       <header className="recipe__hero">
         <div className="recipe__art">
-          <DishArt art={recipe.art} label={recipe.title[L]} />
+          <DishImage art={recipe.art} label={recipe.title[L]} eager />
+          {PHOTOS[recipe.art] && (
+            <p className="photo-credit">
+              {t.footer.photoBy}{' '}
+              <a href={PHOTOS[recipe.art]!.page} target="_blank" rel="noopener noreferrer">{PHOTOS[recipe.art]!.creator}</a>
+              {' · '}
+              <a href={PHOTOS[recipe.art]!.licenseUrl} target="_blank" rel="noopener noreferrer license">{PHOTOS[recipe.art]!.license}</a>
+            </p>
+          )}
         </div>
         <div className="recipe__intro">
           <p className="kicker">{recipe.region[L]}</p>

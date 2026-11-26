@@ -1,4 +1,4 @@
-import { DishArt } from '../art/DishArt'
+import { DishImage } from './DishImage'
 import { totalMinutes } from '../data/recipes'
 import type { Match } from '../lib/match'
 import { quickRecipe } from '../lib/match'
@@ -21,7 +21,7 @@ export function RecipeCard({ match, rank, servings }: { match: Match; rank?: num
   return (
     <article className="recipe-card" aria-labelledby={titleId}>
       <a href={href.recipe(recipe.id)} className="recipe-card__art" tabIndex={-1} aria-hidden="true">
-        <DishArt art={recipe.art} />
+        <DishImage art={recipe.art} sizes="(min-width: 760px) 380px, 100vw" />
         {rank !== undefined && <span className="recipe-card__rank">{new Intl.NumberFormat(L === 'ar' ? 'ar-SA' : 'en-US').format(rank)}</span>}
       </a>
       <div className="recipe-card__body">

@@ -1,5 +1,5 @@
 import { BASIC_IDS, INGREDIENTS, INGREDIENT_MAP } from '../data/ingredients'
-import { RECIPES, totalMinutes, type Recipe, type RecipeIngredient, type Substitute } from '../data/recipes'
+import { RECIPES, totalMinutes, type Cuisine, type Recipe, type RecipeIngredient, type Substitute } from '../data/recipes'
 
 export interface Prefs {
   servings: number
@@ -10,6 +10,7 @@ export interface Prefs {
   kids: boolean
   guests: boolean
   basics: boolean
+  cuisine: 'all' | Cuisine
 }
 
 export const DEFAULT_PREFS: Prefs = {
@@ -20,6 +21,7 @@ export const DEFAULT_PREFS: Prefs = {
   kids: false,
   guests: false,
   basics: true,
+  cuisine: 'all',
 }
 
 export interface PantryItem {
@@ -83,6 +85,7 @@ export function recommend(pantryItems: PantryItem[], prefs: Prefs) {
 
   const all: Match[] = []
   for (const recipe of RECIPES) {
+    if (prefs.cuisine !== 'all' && recipe.cuisine !== prefs.cuisine) continue
     const ev = evaluate(recipe, pantry, prefs)
     let total = 0
     let got = 0
